@@ -23,6 +23,8 @@ function parse_audit(tag, timestamp, record)
     -- skip if no log file is present
     if log == nil then return -1, timestamp, record end
 
+    local raw_message = log
+
     -- strip } character if present at the beginning of log line
     log = log:gsub("^}", "")
 
@@ -127,6 +129,7 @@ function parse_audit(tag, timestamp, record)
     new["session_id"]          = session_id or ""
     -- We haven't decided yet how to retrieve connection_protocol so we leave it UNKNOWN
     new["connection_protocol"] = "UNKNOWN"
+    new["raw_message"]         = raw_message
 
     -- add optional fields only when they are correctly extracted
     if destination_system then new["destination_system"] = destination_system end
